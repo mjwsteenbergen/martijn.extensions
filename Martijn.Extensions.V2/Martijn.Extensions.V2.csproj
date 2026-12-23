@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <!-- Using anything from Newtonsoft.Json is a build error, see BannedSymbols.txt. -->
+    <WarningsAsErrors>$(WarningsAsErrors);RS0030</WarningsAsErrors>
+    <PackageProjectUrl>git@github.com:mjwsteenbergen/martijn.extensions</PackageProjectUrl>
+    <RepositoryUrl>git@github.com:mjwsteenbergen/martijn.extensions.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <Description>Extension methods for functionality C# does not have</Description>
+    <Authors>Martijn Steenbergen</Authors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="10.0.16" />
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
+    <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="..\BannedSymbols.txt" />
+  </ItemGroup>
+
+</Project>
