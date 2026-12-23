@@ -1,14 +1,14 @@
-﻿using Martijn.Extensions.Linq;
+﻿using Martijn.Extensions.V2.Linq;
 using NUnit.Framework;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using System.Threading.Tasks;
-using Martijn.Extensions.Statistics;
+using Martijn.Extensions.V2.Statistics;
 using System.Linq;
 
-namespace ExtensionsTest
+namespace ExtensionsV2Test
 {
     class StatisticsTest
     {

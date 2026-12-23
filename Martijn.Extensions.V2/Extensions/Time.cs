@@ -1,6 +1,6 @@
 using System;
 
-namespace Martijn.Extensions.Time
+namespace Martijn.Extensions.V2.Time
 {
     public static class Time {
         public static DateTime DateTimeFromJS(long milliseconds)

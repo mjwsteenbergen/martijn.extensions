@@ -4,10 +4,11 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
-namespace Martijn.Extensions.Memory
+namespace Martijn.Extensions.V2.Memory
 {
     public class Memory : AsyncMemory
     {
@@ -40,9 +41,9 @@ namespace Martijn.Extensions.Memory
         }
 
 
-        public Memory() { }
+        public Memory(JsonSerializerOptions? options = null) : base(options) { }
 
-        public Memory(string BaseUrl)
+        public Memory(string BaseUrl, JsonSerializerOptions? options = null) : base(options)
         {
             this.BaseUrl = BaseUrl;
             this.Assembly = System.Reflection.Assembly.GetEntryAssembly();

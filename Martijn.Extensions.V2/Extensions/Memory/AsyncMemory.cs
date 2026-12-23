@@ -1,14 +1,21 @@
 using System.Threading.Tasks;
 using System.IO;
 using System;
-using Newtonsoft.Json;
+using System.Text.Json;
 
-namespace Martijn.Extensions.Memory
+namespace Martijn.Extensions.V2.Memory
 {
     public abstract class AsyncMemory
     {
+        private static readonly JsonSerializerOptions DefaultOptions = new JsonSerializerOptions(JsonSerializerDefaults.General) { WriteIndented = true };
 
-        public bool? WriteIndented { get; set; }
+        private readonly JsonSerializerOptions options;
+
+        /// <param name="options">How files are read and written. By default, general settings with indented output.</param>
+        protected AsyncMemory(JsonSerializerOptions? options = null)
+        {
+            this.options = options ?? DefaultOptions;
+        }
 
         public async Task<T> Read<T>(string filename)
         {
@@ -24,7 +31,7 @@ namespace Martijn.Extensions.Memory
                 return (T)(object)text;
             }
 
-            return JsonConvert.DeserializeObject<T>(text);
+            return JsonSerializer.Deserialize<T>(text, options);
         }
 
         public async Task<T> Read<T>(string filename, T @default)
@@ -96,7 +103,7 @@ namespace Martijn.Extensions.Memory
                 return WriteString(filename, stringContent);
             }
 
-            return WriteString(filename, JsonConvert.SerializeObject(obj, (WriteIndented ?? true) ? Formatting.Indented : Formatting.None));
+            return WriteString(filename, JsonSerializer.Serialize(obj, options));
         }
 
 

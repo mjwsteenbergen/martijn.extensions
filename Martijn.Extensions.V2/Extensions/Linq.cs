@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Martijn.Extensions.Linq
+namespace Martijn.Extensions.V2.Linq
 {
     public static class LinqExtensions
     {
@@ -132,5 +132,32 @@ namespace Martijn.Extensions.Linq
                 return hash(obj);
             }
         }
+
+        /// <summary>Calls <paramref name="function"/> with each item and its neighbours (default before the first and after the last).</summary>
+        public static IEnumerable<TResult> Select<TSource, TResult>(this IEnumerable<TSource> source, Func<TSource?, TSource, TSource?, TResult> function)
+        {
+            using var iterator = source.GetEnumerator();
+            if (!iterator.MoveNext())
+            {
+                yield break;
+            }
+
+            TSource? previous = default;
+            TSource current = iterator.Current;
+            while (iterator.MoveNext())
+            {
+                var next = iterator.Current;
+                yield return function(previous, current, next);
+                previous = current;
+                current = next;
+            }
+            yield return function(previous, current, default);
+        }
+
+        public static string Combine(this IEnumerable<char> items) => new string(items.ToArray());
+
+        public static IEnumerable<T> Without<T>(this IEnumerable<T> source, T item) => source.Where(i => !Equals(i, item));
+
+        public static TOut Map<TOut, TIn>(this TIn ins, Func<TIn, TOut> func) => func(ins);
     }
 }

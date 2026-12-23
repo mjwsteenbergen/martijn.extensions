@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Martijn.Extensions.Numbers
+namespace Martijn.Extensions.V2.Numbers
 {
     public static class LinqNumberExtensions
     {

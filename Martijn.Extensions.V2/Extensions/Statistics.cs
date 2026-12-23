@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Martijn.Extensions.Statistics
+namespace Martijn.Extensions.V2.Statistics
 {
     public static class StatisticsExtensions
     {

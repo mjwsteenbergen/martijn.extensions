@@ -1,4 +1,4 @@
-﻿using Martijn.Extensions.Memory;
+﻿using Martijn.Extensions.V2.Memory;
 using NUnit.Framework;
 using System;
 using System.Collections.Generic;
@@ -6,7 +6,7 @@ using System.IO;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ExtensionsTest
+namespace ExtensionsV2Test
 {
     class MemoryTest
     {
